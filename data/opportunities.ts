@@ -28,6 +28,7 @@ export interface OpportunitySection {
   countText: string;
   defaultOpen: boolean;
   columns: "full" | "compact";
+  showActionRequiredHeader?: boolean;
   rows: OpportunityRow[];
 }
 
@@ -41,6 +42,7 @@ export const opportunitySections: OpportunitySection[] = [
     countText: "text-[#a80000]",
     defaultOpen: true,
     columns: "full",
+    showActionRequiredHeader: true,
     rows: [
       {
         id: "jpmorgan",
@@ -191,23 +193,85 @@ export const opportunitySections: OpportunitySection[] = [
     ],
   },
   {
-    id: "active",
-    title: "Active",
-    count: 6,
-    headerBg: "bg-[#f9f9f9]",
-    countBg: "bg-[#e8e8e8]",
-    countText: "text-[#575757]",
-    defaultOpen: false,
-    columns: "compact",
-    rows: [],
+    id: "in-process",
+    title: "In Process",
+    count: 4,
+    headerBg: "bg-[#fcf3ff]",
+    countBg: "bg-[#f0c2ff]",
+    countText: "text-[#a3009d]",
+    defaultOpen: true,
+    columns: "full",
+    showActionRequiredHeader: true,
+    rows: [
+      {
+        id: "jpmorgan-process",
+        company: "JPMorgan Chase",
+        title: "Senior Software Developer",
+        ago: "3d ago",
+        owners: ["you", "conflict"],
+        insight: "No hiring manager response after 5 business days",
+        stage: "Technical assessment",
+        stageDate: "July 15, 2026 @ 2:00 PM",
+        stagePlatform: "Zoom",
+        details: "Additional context will be provided upon request",
+        action: {
+          kind: "send",
+          primary: "Send",
+          secondary: "View draft",
+          tertiary: "Ignore",
+        },
+      },
+      {
+        id: "google-process",
+        company: "Google",
+        title: "Product Developer",
+        ago: "1d ago",
+        owners: ["paraai"],
+        insight:
+          "Creative background in user-centered design with emphasis on mobile applications and accessibility",
+        stage: "Portfolio review",
+        stageDate: "July 20, 2026 @ 11:00 AM",
+        stagePlatform: "Microsoft Teams",
+        details: "Further insights into design philosophy available",
+        action: { kind: "none", label: "No Action required" },
+      },
+      {
+        id: "cursor-process",
+        company: "Cursor",
+        title: "Principal Product Engineer",
+        ago: "6d ago",
+        owners: ["paraai"],
+        insight:
+          "Strong match based on recent conversations about AI infrastructure and technical product ownership",
+        stage: "Systems design interview",
+        stageDate: "July 13, 2026 @ 10:30 AM",
+        stagePlatform: "Google Meet",
+        details: "Related details would appear here",
+        action: { kind: "none", label: "No Action required" },
+      },
+      {
+        id: "scale-process",
+        company: "Scale AI",
+        title: "Principal Product Engineer",
+        ago: "6d ago",
+        owners: ["paraai"],
+        insight:
+          "Strong match based on recent conversations about AI infrastructure and technical product ownership",
+        stage: "Systems design interview",
+        stageDate: "July 13, 2026 @ 10:30 AM",
+        stagePlatform: "Google Meet",
+        details: "Related details would appear here",
+        action: { kind: "none", label: "No Action required" },
+      },
+    ],
   },
   {
     id: "closed",
     title: "Closed",
-    count: 12,
-    headerBg: "bg-[#f9f9f9]",
-    countBg: "bg-[#e8e8e8]",
-    countText: "text-[#575757]",
+    count: 1,
+    headerBg: "bg-[#fcffe7]",
+    countBg: "bg-[#fff97f]",
+    countText: "text-[#727400]",
     defaultOpen: false,
     columns: "compact",
     rows: [],

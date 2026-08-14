@@ -12,20 +12,20 @@ import type {
 function OwnerBadge({ tag }: { tag: OwnerTag }) {
   if (tag === "you") {
     return (
-      <span className="rounded-full border border-[#000045] bg-[rgba(59,59,141,0.1)] px-2.5 py-1 text-xs text-[#000014]">
+      <span className="w-fit rounded-full border border-[#000045] bg-[rgba(59,59,141,0.1)] px-2.5 py-1 text-xs text-[#000014]">
         You
       </span>
     );
   }
   if (tag === "conflict") {
     return (
-      <span className="rounded-full border border-[#ea4135] bg-[#fef3f2] px-2.5 py-1 text-xs text-[#d1291d]">
+      <span className="w-fit rounded-full border border-[#ea4135] bg-[#fef3f2] px-2.5 py-1 text-xs text-[#d1291d]">
         Conflict
       </span>
     );
   }
   return (
-    <span className="flex items-center gap-2 rounded-full border border-[#6f00d6] bg-[rgba(111,0,214,0.13)] px-2.5 py-1 text-xs text-[#6f00d6]">
+    <span className="flex w-fit items-center gap-2 rounded-full border border-[#6f00d6] bg-[rgba(111,0,214,0.13)] px-2.5 py-1 text-xs text-[#6f00d6]">
       <Icon name="sparklePurple" size={13} />
       ParaAI
     </span>
@@ -34,18 +34,28 @@ function OwnerBadge({ tag }: { tag: OwnerTag }) {
 
 function OpenPill() {
   return (
-    <span className="rounded-lg border border-[#dbdbdb] px-2 py-0.5 text-xs text-[#575757]">
+    <span className="w-fit self-end rounded-lg border border-[#dbdbdb] px-2 py-0.5 text-xs text-[#575757]">
       Open
     </span>
   );
 }
 
-function ActionButtons({ action }: { action: ActionType }) {
+function ActionButtons({
+  action,
+  badgeOnly = false,
+}: {
+  action: ActionType;
+  badgeOnly?: boolean;
+}) {
   if (action.kind === "none") {
     return (
-      <span className="rounded-full border border-[#000045] bg-[rgba(59,59,141,0.1)] px-2.5 py-1 text-xs text-[#000014]">
-        {action.label}
-      </span>
+      <div
+        className={`flex h-full w-full flex-col ${badgeOnly ? "justify-end" : ""}`}
+      >
+        <span className="w-fit rounded-full border border-[#000045] bg-[rgba(59,59,141,0.1)] px-2.5 py-1 text-xs text-[#000014]">
+          {action.label}
+        </span>
+      </div>
     );
   }
 
@@ -153,7 +163,7 @@ function TableRow({
 
   return (
     <div
-      className={`grid w-full min-w-[900px] border border-t-0 border-[#dedede] bg-white ${gridClass}`}
+      className={`grid w-full min-w-[900px] items-stretch border border-t-0 border-[#dedede] bg-white ${gridClass}`}
     >
       <div className="border-r border-[#dbdbdb] p-3">
         <OpportunityCell row={row} />
@@ -176,8 +186,11 @@ function TableRow({
       <div className="border-r border-[#dbdbdb] p-3">
         <p className="text-lg text-[#575757]">{row.details}</p>
       </div>
-      <div className="p-3">
-        <ActionButtons action={row.action} />
+      <div className="flex h-full flex-col p-3">
+        <ActionButtons
+          action={row.action}
+          badgeOnly={showStage && row.action.kind === "none"}
+        />
       </div>
     </div>
   );
@@ -242,7 +255,7 @@ export default function OpportunitySectionCard({
                     <Icon name="sparkle" size={21} />
                   )}
                   <span className="text-base text-[#6b6b6b]">{label}</span>
-                  {label === "Action" && section.id === "attention" && (
+                  {label === "Action" && section.showActionRequiredHeader && (
                     <span className="rounded-md bg-[#ffe5e5] px-2 py-0.5 text-[10px] font-bold text-[#d90000]">
                       Action required
                     </span>

@@ -1,8 +1,9 @@
 "use client";
 
 import Icon from "@/components/paraform/Icon";
+import type { ProfileTab } from "@/data/calls";
 
-const profileTabs = [
+const profileTabs: ProfileTab[] = [
   "Overview",
   "Opportunities",
   "Resume",
@@ -12,7 +13,15 @@ const profileTabs = [
   "Activity",
 ];
 
-export default function CandidateProfile() {
+interface CandidateProfileProps {
+  activeTab: ProfileTab;
+  onTabChange: (tab: ProfileTab) => void;
+}
+
+export default function CandidateProfile({
+  activeTab,
+  onTabChange,
+}: CandidateProfileProps) {
   return (
     <section className="flex flex-col gap-3">
       <div className="flex items-center justify-between gap-6">
@@ -52,14 +61,16 @@ export default function CandidateProfile() {
       </div>
       <nav className="flex flex-wrap items-center gap-6">
         {profileTabs.map((tab) => (
-          <span
+          <button
             key={tab}
+            type="button"
+            onClick={() => onTabChange(tab)}
             className={`py-1.5 text-base leading-[22px] text-[#000014] ${
-              tab === "Opportunities" ? "border-b border-black" : ""
+              tab === activeTab ? "border-b border-black" : ""
             }`}
           >
             {tab}
-          </span>
+          </button>
         ))}
       </nav>
     </section>

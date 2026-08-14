@@ -1,5 +1,5 @@
-import OpportunitiesPage from "@/components/paraform/OpportunitiesPage";
+import CandidatePage from "@/components/paraform/CandidatePage";
 
 export default function Home() {
-  return <OpportunitiesPage />;
+  return <CandidatePage />;
 }

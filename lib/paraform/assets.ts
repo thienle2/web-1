@@ -1,0 +1,15 @@
+export const assets = {
+  logo: "https://www.figma.com/api/mcp/asset/c5b26150-5fd1-44ea-8bdc-9ed6f3187549",
+  avatarUser: "https://www.figma.com/api/mcp/asset/3451f3ca-307f-40ac-848b-cd736c723c8b",
+  heart: "https://www.figma.com/api/mcp/asset/54f41102-ebf6-40b5-a116-7e58870ef8a8",
+  share: "https://www.figma.com/api/mcp/asset/3ad68342-af4a-412f-8070-7019efc29576",
+  alertCircle: "https://www.figma.com/api/mcp/asset/22626b12-ae47-42a0-8a50-83961d08575a",
+  sparkle: "https://www.figma.com/api/mcp/asset/6e780e35-4455-4e57-acde-11b8bceac819",
+  sparklePurple: "https://www.figma.com/api/mcp/asset/2ca76e6e-81f5-463d-9e97-c93bedc67871",
+  chevronUp: "https://www.figma.com/api/mcp/asset/7fa384ac-d004-4274-a93c-9fe04df1ea1e",
+  chevronDown: "https://www.figma.com/api/mcp/asset/fba9fe7f-67c4-4f53-a97c-301bb63a2be7",
+  calendar: "https://www.figma.com/api/mcp/asset/3b2a8691-f580-4190-9b43-3c69b422dde5",
+  zoom: "https://www.figma.com/api/mcp/asset/a4b66484-dacf-40b3-aad1-9fcb0bb0592a",
+  close: "https://www.figma.com/api/mcp/asset/9ec9c0a0-e4ad-416f-93c5-bf0f438e106c",
+  pencil: "https://www.figma.com/api/mcp/asset/1f2f7a38-3329-418a-9438-49204a3fd061",
+} as const;
